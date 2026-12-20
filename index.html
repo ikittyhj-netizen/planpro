@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플랜 PRO</title>
+<meta name="apple-mobile-web-app-title" content="플랜 PRO">
+<meta name="application-name" content="플랜 PRO">
+<meta name="theme-color" content="#0A1630">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;height:100%;background:#0A1630;color:#F3D58A;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .w{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:96px;height:96px;border-radius:26px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  b{font-size:22px;letter-spacing:-.02em}
+  p{margin:0;color:#C9D2E3;font-size:14px;line-height:1.6}
+  a{display:inline-block;margin-top:6px;padding:12px 22px;border-radius:12px;background:#C9A04A;color:#0A1630;font-weight:700;text-decoration:none}
+  .tip b{font-size:inherit;color:#F3D58A}
+  .tip{max-width:320px;line-height:1.7;margin-top:10px;padding:12px 14px;border:1px solid rgba(214,178,98,.35);border-radius:12px;font-size:13px;color:#C9D2E3;display:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <img src="icon-192.png" alt="">
+  <b>플랜 PRO</b>
+  <p id="msg">여는 중이에요…</p>
+  <a id="go" href="#">플랜 PRO 열기</a>
+  <div class="tip" id="tip">
+    <b style="font-size:14px">홈 화면에 추가하는 방법</b><br>
+    아이폰: 사파리 아래 <b>공유(□↑)</b> → <b>홈 화면에 추가</b><br>
+    안드로이드: 크롬 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b><br>
+    추가한 뒤에는 홈 화면 아이콘으로 여세요.
+  </div>
+</div>
+<script>
+  // ▼ 앱 주소 (Apps Script 웹 앱 '배포' 주소). 배포 주소가 바뀌면 이 한 줄만 고치세요.
+  var APP_URL = "https://script.google.com/macros/s/AKfycbxrnI0EfaXLvFsn_2GfaDoOAylDJh0xsXNLLDNyUyKHdPolVvPfz-RCdsKPxBJH16XkwQ/exec";
+  document.getElementById('go').href = APP_URL;
+  // 주소 끝에 ?add 를 붙여 열면 바로 넘어가지 않고 '홈 화면에 추가' 안내를 보여 줌 (FC에게 처음 보낼 때 사용)
+  if (/[?&]add\b/.test(location.search)) {
+    document.getElementById('msg').textContent = '이 화면에서 홈 화면에 추가해 주세요. 그 다음부터는 아이콘으로 바로 열려요.';
+    document.getElementById('tip').style.display = 'block';
+    // 홈 화면에는 ?add 없는 주소로 저장되도록 주소만 바꿔 둠 (아이콘으로 열면 바로 앱으로 넘어감)
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  } else {
+    location.replace(APP_URL);
+  }
+</script>
+</body>
+</html>
